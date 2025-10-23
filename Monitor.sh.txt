@@ -1,0 +1,44 @@
+
+#!/bin/bash
+ 
+# Fişier log
+LOG=~/linux-projects2/system_report.log
+ 
+# Praguri critice
+PRAG_DISK=90
+PRAG_CPU=90
+PRAG_RAM=90
+ 
+# Timestamp
+echo "----- $(date '+%Y-%m-%d %H:%M:%S') -----" >> $LOG
+ 
+# ==== CPU ====
+# Folosim top + awk adaptat pentru WSL
+CPU=$(top -bn1 | grep "Cpu(s)" | awk '{usage=100 - $8; print int(usage)}')
+echo "----- CPU INFO -----" >> $LOG
+echo "CPU USAGE: $CPU%" >> $LOG
+if [ "$CPU" -ge "$PRAG_CPU" ]; then
+    echo "!!!!! CPU CRITIC !!!!!" >> $LOG
+fi
+ 
+# ==== RAM ====
+RAM=$(free | awk '/Mem:/ {printf("%.0f", $3/$2 * 100)}')
+echo "----- RAM INFO -----" >> $LOG
+echo "RAM USAGE: $RAM%" >> $LOG
+if [ "$RAM" -ge "$PRAG_RAM" ]; then
+    echo "!!!!! RAM CRITIC !!!!!" >> $LOG
+fi
+ 
+# ==== DISK ====
+DISK=$(df / | tail -1 | awk '{print $5}' | sed 's/%//')
+echo "----- DISK INFO -----" >> $LOG
+echo "DISK USAGE: $DISK%" >> $LOG
+if [ "$DISK" -ge "$PRAG_DISK" ]; then
+    echo "!!!!! DISK CRITIC !!!!!" >> $LOG
+fi
+ 
+echo "" >> $LOG
+!!!!!!!!!!COMANDA DE AUTOMATIZARE!!!!!!!!!!!
+
+*/1 * * * * /home/cezarica/linux-projects2/monitor.sh>> /home/cezarica/linux-projects2/monitor.log 2>&1
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

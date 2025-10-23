@@ -1,0 +1,30 @@
+# 🖥️ System Monitor Script
+
+## 📘 Description
+This project is a **Bash script** that monitors key system resources: **CPU**, **RAM**, and **Disk usage**.  
+It logs system information to a file and highlights critical resource levels when predefined thresholds are exceeded.
+
+This tool offers a simple and efficient way to keep track of system performance and detect potential issues before they become critical.
+
+---
+
+## ⚙️ Features
+- 🔍 Monitors **CPU**, **RAM**, and **Disk** usage  
+- 🧾 Logs data with timestamps to `system_report.log`  
+- ⚠️ Displays **warning messages** when resource usage exceeds critical thresholds  
+- ⏰ Supports **cron automation** for periodic checks  
+
+---
+
+## 🚨 Default Thresholds
+| Resource | Threshold |
+|-----------|------------|
+| CPU       | 90% |
+| RAM       | 90% |
+| Disk      | 90% |
+
+You can modify these thresholds directly in the script under the variables:
+```bash
+PRAG_CPU=90
+PRAG_RAM=90
+PRAG_DISK=90
